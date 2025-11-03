@@ -1,0 +1,10 @@
+var a = 0;
+while (a < 5) {
+  print a;
+  if (a == 2) {
+    print "is two";
+  } else {
+    print "not two";
+  }
+  a = a + 1;
+}
