@@ -10,12 +10,12 @@ class LoxClass(LoxCallable):
         self.methods = methods
 
     def arity(self) -> int:
-        """Returns the arity of the initializer (constructor)."""
+        # Returns the arity of the initializer (constructor)
         initializer = self.find_method("init")
         return initializer.arity() if initializer else 0
 
     def call(self, interpreter, arguments: List[object]) -> object:
-        """Creates a new instance of the class."""
+        # Creates a new instance of the class 
         instance = LoxInstance(self)
         
         initializer = self.find_method("init")
@@ -25,7 +25,7 @@ class LoxClass(LoxCallable):
         return instance
     
     def find_method(self, name: str) -> LoxFunction:
-        """Finds a method in this class or its superclasses."""
+        # Finds a method in this class or its superclasses
         if name in self.methods:
             return self.methods[name]
         

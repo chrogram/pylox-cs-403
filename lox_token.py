@@ -6,7 +6,7 @@ from tokentype import TokenType
 
 @dataclass
 class LoxToken:
-    """Data class representing a Lox token."""
+    #Data class representing a Lox token
     type: TokenType
     lexeme: str
     literal: Any

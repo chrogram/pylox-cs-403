@@ -224,7 +224,7 @@ class Resolver(expr.Visitor, stmt.Visitor):
         self.scopes[-1][name.lexeme] = True # True means "defined and available"
 
     def resolve_local(self, expression, name):
-        """Find the scope where the variable is defined and tell the interpreter."""
+        #Find the scope where the variable is defined and tell the interpreter.
         for i, scope in enumerate(reversed(self.scopes)):
             if name.lexeme in scope:
                 # Calculate distance and resolve

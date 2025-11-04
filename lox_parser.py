@@ -15,7 +15,7 @@ class LoxParser:
         self.had_error = False
 
     def parse(self) -> List[stmt.Stmt]:
-        """Main entry point. Parses a list of statements."""
+        # Main entry point. Parses a list of statements
         statements = []
         while not self.is_at_end():
             statements.append(self.declaration())
@@ -315,10 +315,10 @@ class LoxParser:
             
         raise self.error(self.peek(), "Expect expression.")
 
-    # --- Error Handling & Helpers ---
+    # Error Handling & Helpers
 
     def match(self, *types: TokenType) -> bool:
-        """Check if the current token is one of the given types. If so, consume it."""
+        # Check if the current token is one of the given types. If so, consume it."""
         for type in types:
             if self.check(type):
                 self.advance()
@@ -326,45 +326,45 @@ class LoxParser:
         return False
 
     def consume(self, type: TokenType, message: str) -> LoxToken:
-        """Check if the current token is of the expected type. If so, consume it.
-        If not, raise a parse error.
-        """
+        #Check if the current token is of the expected type. If so, consume it.
+        #If not, raise a parse error.
+    
         if self.check(type):
             return self.advance()
         raise self.error(self.peek(), message)
 
     def check(self, type: TokenType) -> bool:
-        """Check if the current token is of the given type, without consuming it."""
+        #Check if the current token is of the given type, without consuming it
         if self.is_at_end():
             return False
         return self.peek().type == type
 
     def advance(self) -> LoxToken:
-        """Consume the current token and return it."""
+        #Consume the current token and return it
         if not self.is_at_end():
             self.current += 1
         return self.previous()
 
     def is_at_end(self) -> bool:
-        """Check if we've run out of tokens."""
+        #Check if we've run out of tokens
         return self.peek().type == TokenType.EOF
 
     def peek(self) -> LoxToken:
-        """Return the current token without consuming it."""
+        # Return the current token without consuming it
         return self.tokens[self.current]
 
     def previous(self) -> LoxToken:
-        """Return the most recently consumed token."""
+        #Return the most recently consumed token
         return self.tokens[self.current - 1]
 
     def error(self, token: LoxToken, message: str) -> ParseError:
-        """Report a parse error."""
+        #Report a parse error
         self.error_reporter.parse_error(token, message)
         self.had_error = True
         return ParseError()
 
     def synchronize(self):
-        """Recover from a parse error by discarding tokens until a statement boundary."""
+        #Recover from a parse error by discarding tokens until a statement boundary
         self.advance()
         while not self.is_at_end():
             if self.previous().type == TokenType.SEMICOLON:

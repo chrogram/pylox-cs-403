@@ -8,10 +8,9 @@ class LoxRuntimeError(Exception):
         self.message = message
 
 class Return(Exception):
-    """
-    A 'hacky' exception used to unwind the stack for a return statement.
-    It's not a 'real' error, just a control-flow mechanism.
-    """
+    
+    #A 'hacky' exception used to unwind the stack for a return statement.
+    #It's not a 'real' error, just a control-flow mechanism.
     def __init__(self, value: object):
         super().__init__()
         self.value = value

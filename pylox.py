@@ -18,7 +18,7 @@ class Lox:
         self.had_runtime_error = False
 
     def run_file(self, path: str):
-        """Run Lox code from a file."""
+        #Run Lox code from a file
         try:
             with open(path, 'r', encoding='utf-8') as f:
                 source = f.read()
@@ -35,7 +35,7 @@ class Lox:
             sys.exit(66) # EX_NOINPUT
 
     def run_prompt(self):
-        """Run an interactive REPL (Read-Eval-Print Loop)."""
+        #Run an interactive REPL (Read-Eval-Print Loop
         print("PyLox REPL. Press Ctrl+C or Ctrl+D to exit.")
         while True:
             try:
@@ -51,7 +51,7 @@ class Lox:
                 break
 
     def run(self, source: str):
-        """The core function to run Lox code."""
+        #The core function to run Lox code
         # 1. Scanning (Lexing)
         scanner = Scanner(source, self.error)
         tokens: List[LoxToken] = scanner.scan_tokens()
@@ -77,31 +77,30 @@ class Lox:
         self.interpreter.interpret(statements)
 
 
-    # --- Error Reporting ---
+    # Error Reporting 
 
     def error(self, line: int, message: str):
-        """Reports a simple error."""
+        #Reports a simple error
         self.report(line, "", message)
 
     def parse_error(self, token: LoxToken, message: str):
-        """Reports an error at a specific token (parse-time)."""
+        #Reports an error at a specific token (parse-time)
         if token.type == TokenType.EOF:
             self.report(token.line, " at end", message)
         else:
             self.report(token.line, f" at '{token.lexeme}'", message)
             
     def runtime_error(self, error: LoxRuntimeError):
-        """Reports a runtime error."""
+        # Reports a runtime error
         print(f"[line {error.token.line}] {error.message}", file=sys.stderr)
         self.had_runtime_error = True
 
     def report(self, line: int, where: str, message: str):
-        """General error reporting utility."""
+        # General error reporting utility
         print(f"[line {line}] Error{where}: {message}", file=sys.stderr)
         self.had_error = True
 
 
-# --- Main Entry Point ---
 
 def main():
     if len(sys.argv) > 2:

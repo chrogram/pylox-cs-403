@@ -39,7 +39,7 @@ class LoxFunction(LoxCallable):
         return None
 
     def bind(self, instance):
-        """Binds 'this' to an instance, creating a method."""
+        # Binds 'this' to an instance, creating a method
         environment = Environment(self.closure)
         environment.define("this", instance)
         return LoxFunction(self.declaration, environment, self.is_initializer)

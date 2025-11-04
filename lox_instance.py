@@ -11,7 +11,7 @@ class LoxInstance:
         self.fields = {}
 
     def get(self, name: LoxToken):
-        """Get a property (field or method)."""
+        # Get a property (field or method
         if name.lexeme in self.fields:
             return self.fields[name.lexeme]
         
@@ -22,7 +22,7 @@ class LoxInstance:
         raise LoxRuntimeError(name, f"Undefined property '{name.lexeme}'.")
 
     def set(self, name: LoxToken, value: object):
-        """Set a field on the instance."""
+        # Set a field on the instance
         self.fields[name.lexeme] = value
 
     def __str__(self):

@@ -11,7 +11,7 @@ from lox_instance import LoxInstance
 from lox_token import LoxToken
 
 class Clock(LoxCallable):
-    """A native Lox function 'clock()' that returns the time in seconds."""
+    #'clock()returns the time in seconds
     def arity(self) -> int:
         return 0
     
@@ -35,14 +35,14 @@ class Interpreter(expr.Visitor, stmt.Visitor):
         self.globals.define("clock", Clock())
 
     def interpret(self, statements: list[stmt.Stmt]):
-        """Main entry point to interpret a list of statements."""
+        # Main entry point to interpret a list of statements.
         try:
             for statement in statements:
                 self.execute(statement)
         except LoxRuntimeError as e:
             self.error_reporter.runtime_error(e)
 
-    # --- Statement Execution ---
+    # Statement Execution
 
     def visit_Expression_Stmt(self, stmt: stmt.Expression):
         self.evaluate(stmt.expression)
@@ -268,9 +268,9 @@ class Interpreter(expr.Visitor, stmt.Visitor):
     # --- Resolver Helper ---
 
     def resolve(self, expr: expr.Expr, depth: int):
-        """Called by the Resolver to tell the interpreter how far
-        to look up a variable.
-        """
+        #Called by the Resolver to tell the interpreter how far
+        #to look up a variable.
+        
         self.locals[expr] = depth
 
     # --- Core Helpers ---
@@ -285,7 +285,7 @@ class Interpreter(expr.Visitor, stmt.Visitor):
             return self.globals.get(name)
 
     def execute_block(self, statements: list[stmt.Stmt], environment: Environment):
-        """Executes a block of statements in a new, given environment."""
+        #Executes a block of statements in a new, given environment.
         previous = self.environment
         try:
             self.environment = environment
@@ -296,25 +296,25 @@ class Interpreter(expr.Visitor, stmt.Visitor):
             self.environment = previous
 
     def execute(self, stmt: stmt.Stmt):
-        """Executes a single statement."""
+        #Executes a single statement.
         stmt.accept(self)
 
     def evaluate(self, expr: expr.Expr) -> object:
-        """Evaluates a single expression."""
+        # Evaluates a single expression.
         return expr.accept(self)
 
     # --- Truthiness and Equality ---
 
     def is_truthy(self, obj: object) -> bool:
-        """Lox's rule for truthiness: 'nil' and 'false' are falsey,
-        everything else is truthy.
-        """
+        # Lox rule for truthiness: 'nil' and 'false' are falsey,
+        #everything else is truthy.
+        
         if obj is None: return False
         if isinstance(obj, bool): return obj
         return True
 
     def is_equal(self, a: object, b: object) -> bool:
-        """Lox's rule for equality."""
+        # Lox's rule for equality
         if a is None and b is None: return True
         if a is None: return False
         return a == b
@@ -334,7 +334,7 @@ class Interpreter(expr.Visitor, stmt.Visitor):
     # --- Stringification ---
 
     def stringify(self, obj: object) -> str:
-        """Convert a Lox value to a Python string for printing."""
+        # Convert a Lox value to a Python string for printing
         if obj is None: return "nil"
         
         if isinstance(obj, float):
