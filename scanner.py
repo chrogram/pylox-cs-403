@@ -121,23 +121,53 @@ class Scanner:
         return self.source[self.current + 1]
 
     def string(self):
-        """Scan a string literal."""
-        while self.peek() != '"' and not self.is_at_end():
-            if self.peek() == '\n':
-                self.line += 1
-            self.advance()
+        """Scan a string literal, handling escape sequences."""
+        value_chars = []
         
+        while self.peek() != '"' and not self.is_at_end():
+            char = self.advance()
+            
+            if char == '\\':
+                # --- Handle escape sequences ---
+                if self.is_at_end():
+                    self.error_reporter(self.line, "Unterminated string.")
+                    return
+                
+                escape = self.advance() # The char *after* \
+                
+                if escape == 'n':
+                    value_chars.append('\n')
+                elif escape == '"':
+                    value_chars.append('"')
+                elif escape == '\\':
+                    value_chars.append('\\')
+                else:
+                    # Unsupported escape. Pass both chars through.
+                    # This means "\t" is treated as a literal '\' and 't'
+                    self.error_reporter(self.line, f"Unsupported escape sequence '\\{escape}'.")
+                    value_chars.append('\\')
+                    value_chars.append(escape)
+            
+            elif char == '\n':
+                # This supports multi-line strings
+                self.line += 1
+                value_chars.append(char)
+                
+            else: # Not a backslash or newline, just a normal char
+                value_chars.append(char)
+
+        # Check for unterminated string
         if self.is_at_end():
             self.error_reporter(self.line, "Unterminated string.")
             return
             
-        # The closing "
+        # Consume the closing "
         self.advance()
         
-        # Trim quotes and add token
-        value = self.source[self.start + 1:self.current - 1]
+        # Join the list of characters into the final string value
+        value = "".join(value_chars)
         self.add_token(TokenType.STRING, value)
-
+        
     def is_digit(self, c: str) -> bool:
         """Check if a character is a digit."""
         return '0' <= c <= '9'

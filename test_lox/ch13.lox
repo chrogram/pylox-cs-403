@@ -1,0 +1,69 @@
+// --- Chapter 13: Comprehensive Inheritance Tests ---
+
+print "--- 1. Basic Inheritance ---";
+class Animal {
+  init(name) {
+    this.name = name;
+  }
+  
+  speak() {
+    print this.name + " makes a sound.";
+  }
+}
+
+class Dog < Animal {
+  // Implicitly inherits init
+  
+  // Override method
+  speak() {
+    print this.name + " barks!";
+  }
+  
+  wagTail() {
+    print this.name + " wags tail.";
+  }
+}
+
+var dog = Dog("Spot");
+dog.speak(); // "Spot barks!"
+dog.wagTail(); // "Spot wags tail."
+print dog.name; // "Spot" (from Animal init)
+
+
+print "--- 2. 'super' keyword ---";
+class SuperDog < Animal {
+  init(name, breed) {
+    super.init(name); // Call superclass constructor
+    this.breed = breed;
+  }
+
+  speak() {
+    print this.name + " (" + this.breed + ") barks!";
+  }
+  
+  // Use super to call parent method
+  speakLikeParent() {
+    print this.name + " is about to... ";
+    super.speak();
+  }
+}
+
+var superDog = SuperDog("Buddy", "Golden");
+superDog.speak(); // "Buddy (Golden) barks!"
+superDog.speakLikeParent(); // "Buddy is about to... ", "Buddy makes a sound."
+
+
+print "--- 3. Error Cases (Uncomment to test) ---";
+// class C < C { } // [Resolver Error] A class can't inherit from itself.
+
+// class E { }
+// class F < E {
+//   init() {
+//     super.init(); // [Resolver Error] Can't use 'super' in a class with no superclass. (If E has no superclass)
+//   }
+// }
+
+// var a = "not a class";
+// class B < a {} // [Runtime Error] Superclass must be a class.
+
+// super.test(); // [Resolver Error] Can't use 'super' outside of a class.

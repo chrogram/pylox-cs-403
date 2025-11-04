@@ -1,0 +1,18 @@
+--- 1. Function Definition and Call ---
+9
+Hi, Lox User!
+--- 2. Return Values ---
+nil
+nil
+Hi, Test!
+nil
+--- 3. Native Functions ---
+Clock time: 1762273182.72903
+Clock time after loop: 1762273182.7300339
+--- 4. Recursion ---
+Counting to 3 (recursive):
+1
+2
+3
+Fib(8) is: 21
+--- 5. Error Cases (Uncomment to test) ---

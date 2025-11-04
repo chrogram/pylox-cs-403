@@ -1,0 +1,194 @@
+// This file tests all major features of the jLox interpreter,
+// corresponding to Chapters 7 through 13.
+// Chapters 4, 5, and 6 (Scanning, Representing Code, Parsing)
+// are implicitly tested by the program simply running.
+
+// --- Chapter 7: Evaluating Expressions ---
+print "--- Testing Chapter 7: Expressions ---";
+print 1 + 2 * 3; // 7 (tests precedence)
+print (1 + 2) * 3; // 9 (tests grouping)
+print "Hello, " + "world!"; // "Hello, world!" (tests string concat)
+print true or false; // true
+print true and false; // false
+print !true; // false
+print 1 < 2; // true
+print 1 == 2; // false
+print 1 != 2; // true
+
+
+// --- Chapter 8: Statements and State ---
+print "\n--- Testing Chapter 8: Statements and State ---";
+var a = 10;
+print a; // 10
+
+a = 20;
+print a; // 20
+
+var b = "hello";
+print b;
+
+{
+  var c = "local to block";
+  print c; // "local to block"
+  print a; // 20 (can access outer scope)
+}
+// print c; // This would be a runtime error, 'c' is out of scope.
+
+
+// --- Chapter 9: Control Flow ---
+print "\n--- Testing Chapter 9: Control Flow ---";
+
+// If/Else
+if (a > 10) {
+  print "a is greater than 10"; // "a is greater than 10"
+} else {
+  print "a is not greater than 10";
+}
+
+if (a < 10) {
+  print "a is less than 10";
+} else {
+  print "a is not less than 10"; // "a is not less than 10"
+}
+
+// Logical operators in control flow
+var t = true;
+var f = false;
+if (t and t) { print "true and true"; } // "true and true"
+if (t or f) { print "true or false"; }   // "true or false"
+
+// While loop
+var i = 0;
+while (i < 3) {
+  print "while loop: " + i; // 0, 1, 2
+  i = i + 1;
+}
+
+// For loop (desugars to a while loop)
+print "for loop:";
+for (var j = 0; j < 3; j = j + 1) {
+  print j; // 0, 1, 2
+}
+
+
+// --- Chapter 10: Functions ---
+print "\n--- Testing Chapter 10: Functions ---";
+fun add(x, y) {
+  return x + y;
+}
+
+print add(5, 4); // 9
+
+fun sayHi(name) {
+  print "Hi, " + name + "!";
+}
+
+sayHi("Lox User"); // "Hi, Lox User!"
+print sayHi("Test"); // Prints "Hi, Test!" then "nil" (implicit return)
+
+// Test native functions
+var start = clock();
+print "Clock time: " + start;
+
+print "Counting to 3:";
+
+fun count(n) {
+  if (n > 1) count(n - 1);
+  print n;
+}
+
+count(3);
+
+
+
+// --- Chapter 11: Resolving and Binding ---
+print "\n--- Testing Chapter 11: Resolving and Closures ---";
+
+fun makeCounter() {
+  var i = 0;
+  fun count() {
+    i = i + 1;
+    print i;
+  }
+  return count;
+}
+
+var counter = makeCounter();
+counter(); // 1
+counter(); // 2
+
+// print this; // This should be a resolver error: "Can't use 'this' outside of a class."
+
+
+// --- Chapter 12: Classes ---
+print "\n--- Testing Chapter 12: Classes ---";
+
+class Bacon {
+  // Constructor
+  init(meat) {
+    this.meat = meat;
+    print "Initialized with " + meat;
+  }
+
+  // Method
+  eat() {
+    print "Eating " + this.meat + " bacon!";
+  }
+  
+  // Setter
+  setMeat(newMeat) {
+    this.meat = newMeat;
+  }
+}
+
+var myBacon = Bacon("pork"); // "Initialized with pork"
+myBacon.eat(); // "Eating pork bacon!"
+
+// Test fields
+print myBacon.meat; // "pork"
+
+// Test setting fields
+myBacon.newField = "extra";
+print myBacon.newField; // "extra"
+
+// Test methods setting state
+myBacon.setMeat("turkey");
+myBacon.eat(); // "Eating turkey bacon!"
+
+
+// --- Chapter 13: Inheritance ---
+print "\n--- Testing Chapter 13: Inheritance ---";
+
+class Animal {
+  init(name) {
+    this.name = name;
+  }
+  
+  speak() {
+    print this.name + " makes a sound.";
+  }
+}
+
+class Dog < Animal {
+  // Override method
+  speak() {
+    print this.name + " barks!";
+  }
+  
+  // Use super
+  speakLikeParent() {
+    super.speak();
+  }
+  
+  wagTail() {
+    print this.name + " wags tail.";
+  }
+}
+
+var dog = Dog("Spot");
+dog.speak(); // "Spot barks!"
+dog.wagTail(); // "Spot wags tail."
+dog.speakLikeParent(); // "Spot makes a sound."
+
+print "--- All Tests Complete ---";
+

@@ -1,0 +1,69 @@
+// --- Chapter 7: Comprehensive Expression Tests ---
+
+print "--- 1. Arithmetic and Precedence ---";
+print 1 + 2 * 3; // 7
+print 8 / 4 * 2; // 4 (Left-associative)
+print 2 * 3 + 4 / 2; // 6 + 2 = 8
+print 1 + 2 + 3 + 4; // 10
+print 10 - 5 + 3; // 5 + 3 = 8
+print 10 - (5 + 3); // 10 - 8 = 2
+
+print "--- 2. Unary Operators ---";
+print -5; // -5
+print --5; // 5 (double negation)
+print !true; // false
+print !false; // true
+print !!true; // true
+print -1 * 2 + 3; // -2 + 3 = 1
+print 4 + -3; // 1
+
+print "--- 3. Comparison Operators ---";
+print 5 > 3; // true
+print 5 < 3; // false
+print 5 >= 5; // true
+print 5 <= 4; // false
+print 10 > 9.9; // true
+
+print "--- 4. Equality Operators ---";
+print 1 == 1; // true
+print 1 != 2; // true
+print "foo" == "foo"; // true
+print "foo" != "bar"; // true
+print nil == nil; // true
+print nil == false; // false
+print true == false; // false
+print 1 == "1"; // false (different types)
+print 0 == false; // false (different types)
+
+print "--- 5. String Concatenation ---";
+print "Hello, " + "world!"; // "Hello, world!"
+print "1" + "2"; // "12"
+print "Result: " + 1; // "Result: 1.0"
+print 1 + " is the result"; // "1.0 is the result"
+print "a" + "b" + "c"; // "abc"
+
+print "--- 6. Logical Operators ---";
+print true or true; // true
+print true or false; // true
+print false or false; // false
+print true and true; // true
+print true and false; // false
+print false and false; // false
+
+// Test short-circuiting (implicitly)
+// 'or' should return the first truthy value
+print nil or 1; // 1
+print 1 or nil; // 1
+// 'and' should return the last truthy value (if all are truthy)
+// or the first falsey value
+print 1 and 2; // 2
+print nil and 1; // nil
+print 1 and nil; // nil
+
+print "--- 7. Error Cases (Will cause runtime errors) ---";
+print "Must uncomment these in file to test functionality";
+// Uncomment these lines one by one to test error handling.
+// print 10 / 0; // [Runtime Error] Division by zero.
+// print "a" - 1; // [Runtime Error] Operands must be numbers.
+// print "a" * 2; // [Runtime Error] Operands must be two numbers or two strings.
+// print "a" < 1; // [Runtime Error] Operands must be numbers.

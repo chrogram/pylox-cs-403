@@ -1,0 +1,9 @@
+--- 1. Closures ---
+1
+2
+1
+3
+--- 2. Scopes and Environments ---
+global
+global
+--- 3. Resolver Error Cases (Uncomment to test) ---

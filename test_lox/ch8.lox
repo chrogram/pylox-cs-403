@@ -1,0 +1,82 @@
+// --- Chapter 8: Comprehensive Statement and State Tests ---
+
+print "--- 1. Global Variables ---";
+var globalA = 10;
+var globalB = "hello";
+print globalA; // 10
+print globalB; // "hello"
+
+globalA = 20;
+print globalA; // 20
+
+var globalC;
+print globalC; // nil (test uninitialized global)
+globalC = "assigned";
+print globalC; // "assigned"
+
+print "--- 2. Block Scopes (Local Variables) ---";
+{
+  var localA = 100;
+  print localA; // 100
+  print globalA; // 20 (can access global)
+}
+
+// print localA; // This would cause a runtime error.
+
+print "--- 3. Shadowing ---";
+var shadow = "outer";
+print shadow; // "outer"
+{
+  var shadow = "inner";
+  print shadow; // "inner"
+  
+  // Test assignment to shadowed variable
+  shadow = "new inner";
+  print shadow; // "new inner"
+}
+print shadow; // "outer" (inner assignment didn't affect outer)
+
+print "--- 4. Assignment in Scopes ---";
+var assignTest = "global";
+{
+  assignTest = "local assignment"; // Re-assigns the *global* variable
+  print assignTest; // "local assignment"
+  
+  var localAssign = "local";
+  print localAssign; // "local"
+}
+print assignTest; // "local assignment"
+
+print "--- 5. Expression Statements ---";
+// An expression statement (assignment has a value)
+var exprStmtTest = 0;
+exprStmtTest = 5; // This is an expression statement
+print exprStmtTest; // 5
+
+// A simple expression statement
+// This is valid, but doesn't do anything useful
+1 + 2; 
+true;
+"pointless";
+print "Expression statements above ran"; // "Expression statements above ran"
+
+print "--- 6. Error Cases (Will cause runtime/resolve errors) ---";
+// Uncomment these lines one by one to test error handling.
+
+// var a = 1;
+// var a = 2; // [Resolver Error] Already a variable with this name in this scope.
+
+// {
+//   var b = 1;
+//   var b = 2; // [Resolver Error] Already a variable with this name in this scope.
+// }
+
+// print undefinedVariable; // [Runtime Error] Undefined variable 'undefinedVariable'.
+
+// {
+//   var local = "foo";
+// }
+// print local; // [Runtime Error] Undefined variable 'local'.
+
+// var uninitialized;
+// print uninitialized + 1; // [Runtime Error] Operands must be numbers. (nil + 1)

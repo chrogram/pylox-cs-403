@@ -1,0 +1,45 @@
+// --- Chapter 11: Comprehensive Resolver & Closure Tests ---
+
+print "--- 1. Closures ---";
+fun makeCounter() {
+  var i = 0;
+  fun count() {
+    i = i + 1;
+    print i;
+  }
+  return count;
+}
+
+var counter = makeCounter();
+counter(); // 1
+counter(); // 2
+
+var counter2 = makeCounter();
+counter2(); // 1 (proves counters are independent)
+counter(); // 3 (proves first counter retained its scope)
+
+print "--- 2. Scopes and Environments ---";
+var a = "global";
+{
+  fun showA() {
+    print a;
+  }
+  
+  showA(); // "global"
+  var a = "block";
+  showA(); // "global" (Resolver bound 'a' to global *before* 'var a' was seen)
+}
+
+print "--- 3. Resolver Error Cases (Uncomment to test) ---";
+// {
+//   var a = a; // [Resolver Error] Can't read local variable in its own initializer.
+// }
+
+// return "at top level"; // [Resolver Error] Can't return from top-level code.
+
+// fun test() {
+//   return "ok";
+// }
+// {
+//   return "in a block"; // [Resolver Error] Can't return from top-level code.
+// }

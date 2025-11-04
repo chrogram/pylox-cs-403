@@ -1,0 +1,9 @@
+--- 1. Basic Inheritance ---
+Spot barks!
+Spot wags tail.
+Spot
+--- 2. 'super' keyword ---
+Buddy (Golden) barks!
+Buddy is about to... 
+Buddy makes a sound.
+--- 3. Error Cases (Uncomment to test) ---

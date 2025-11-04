@@ -1,0 +1,22 @@
+--- 1. Global Variables ---
+10
+hello
+20
+nil
+assigned
+--- 2. Block Scopes (Local Variables) ---
+100
+20
+--- 3. Shadowing ---
+outer
+inner
+new inner
+outer
+--- 4. Assignment in Scopes ---
+local assignment
+local
+local assignment
+--- 5. Expression Statements ---
+5
+Expression statements above ran
+--- 6. Error Cases (Will cause runtime/resolve errors) ---

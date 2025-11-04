@@ -1,0 +1,51 @@
+--- 1. Arithmetic and Precedence ---
+7
+4
+8
+10
+8
+2
+--- 2. Unary Operators ---
+-5
+5
+false
+true
+true
+1
+1
+--- 3. Comparison Operators ---
+true
+false
+true
+false
+true
+--- 4. Equality Operators ---
+true
+true
+true
+true
+true
+false
+false
+false
+true
+--- 5. String Concatenation ---
+Hello, world!
+12
+Result: 1
+1 is the result
+abc
+--- 6. Logical Operators ---
+true
+true
+false
+true
+false
+false
+1
+1
+2
+nil
+nil
+--- 7. Error Cases (Will cause runtime errors) ---
+Must uncomment these in file to test functionality

@@ -1,0 +1,76 @@
+// --- Chapter 12: Comprehensive Class Tests ---
+
+print "--- 1. Class Definition and Instances ---";
+class Bacon {
+  // Method
+  eat() {
+    print "Crunch, crunch!";
+  }
+}
+
+var myBacon = Bacon();
+print myBacon; // <Bacon instance>
+myBacon.eat(); // "Crunch, crunch!"
+
+
+print "--- 2. Constructor (init) ---";
+class Breakfast {
+  init(meat, bread) {
+    this.meat = meat;
+    this.bread = bread;
+    print "Initialized with " + meat + " and " + bread;
+  }
+
+  serve() {
+    print "Serving " + this.meat + " and " + this.bread + ".";
+  }
+}
+
+var myBreakfast = Breakfast("sausage", "toast"); // "Initialized with..."
+myBreakfast.serve(); // "Serving sausage and toast."
+
+
+print "--- 3. Get and Set Fields ---";
+print myBreakfast.meat; // "sausage"
+myBreakfast.meat = "bacon";
+print myBreakfast.meat; // "bacon"
+myBreakfast.serve(); // "Serving bacon and toast."
+
+// Fields can be added dynamically
+myBreakfast.drink = "orange juice";
+print myBreakfast.drink; // "orange juice"
+
+
+print "--- 4. 'this' keyword ---";
+class TestThis {
+  sayName() {
+    print this.name;
+  }
+  
+  setName(newName) {
+    this.name = newName;
+    return this; // Test returning 'this'
+  }
+}
+
+var test = TestThis();
+test.setName("MyInstance");
+test.sayName(); // "MyInstance"
+
+// Test 'this' return
+test.setName("NewName").sayName(); // "NewName"
+
+
+print "--- 5. Init returning a value (Uncomment to test) ---";
+class BadInit {
+  init() {
+    //return "explicitly returned"; // [Resolver Error] Can't return a value from an initializer.
+  }
+}
+// var bad = BadInit(); // "in init"
+// print bad; // <BadInit instance> (not "explicitly returned")
+
+
+print "--- 6. Error Cases (Uncomment to test) ---";
+// print "not an instance".field; // [Runtime Error] Only instances have properties.
+// print this; // [Resolver Error] Can't use 'this' outside of a class.

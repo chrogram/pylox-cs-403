@@ -1,7 +1,7 @@
 from lox_token import LoxToken
 
 class LoxRuntimeError(Exception):
-    """Custom exception for Lox runtime errors."""
+    #Custom exception for Lox runtime errors.
     def __init__(self, token: LoxToken, message: str):
         super().__init__(message)
         self.token = token

@@ -1,0 +1,59 @@
+// --- Chapter 10: Comprehensive Function Tests ---
+
+print "--- 1. Function Definition and Call ---";
+fun add(x, y) {
+  return x + y;
+}
+print add(5, 4); // 9
+
+fun sayHi(name) {
+  print "Hi, " + name + "!";
+}
+sayHi("Lox User"); // "Hi, Lox User!"
+
+print "--- 2. Return Values ---";
+fun noReturn() {
+  1 + 1;
+}
+print noReturn(); // nil (implicit return)
+
+fun implicitNilReturn(a) {
+  var b = a * 2;
+  // No return statement
+}
+print implicitNilReturn(4); // nil
+
+print sayHi("Test"); // Prints "Hi, Test!" then "nil" (implicit return)
+
+print "--- 3. Native Functions ---";
+var start = clock();
+print "Clock time: " + start; // Should print a large number
+while (clock() - start < 0.001) {
+  // busy loop to make time pass
+}
+print "Clock time after loop: " + clock();
+
+print "--- 4. Recursion ---";
+print "Counting to 3 (recursive):";
+fun count(n) {
+  if (n > 1) count(n - 1);
+  print n;
+}
+count(3); // 1, 2, 3
+
+fun fib(n) {
+  if (n <= 1) return n;
+  return fib(n - 2) + fib(n - 1);
+}
+print "Fib(8) is: " + fib(8); // 21
+
+print "--- 5. Error Cases (Uncomment to test) ---";
+// print "Too";
+// print "many";
+// print "args";
+// add(1, 2, 3); // [Runtime Error] Expected 2 arguments but got 3.
+
+// print "Too";
+// print "few";
+// print "args";
+// add(1); // [Runtime Error] Expected 2 arguments but got 1.

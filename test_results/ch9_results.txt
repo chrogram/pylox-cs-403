@@ -1,0 +1,23 @@
+--- 1. If/Else Statements ---
+a is greater than 10
+a is not less than 10
+a is 20
+a is not 99 (else branch)
+--- 2. Logical Operators in Control Flow ---
+true and true
+true or false
+--- 3. While Loop ---
+while loop: 0
+while loop: 1
+while loop: 2
+--- 4. For Loop ---
+for loop (full):
+0
+1
+2
+for loop (no initializer):
+0
+1
+for loop (no increment):
+0
+1

@@ -1,0 +1,16 @@
+--- 1. Class Definition and Instances ---
+Bacon instance
+Crunch, crunch!
+--- 2. Constructor (init) ---
+Initialized with sausage and toast
+Serving sausage and toast.
+--- 3. Get and Set Fields ---
+sausage
+bacon
+Serving bacon and toast.
+orange juice
+--- 4. 'this' keyword ---
+MyInstance
+NewName
+--- 5. Init returning a value (Uncomment to test) ---
+--- 6. Error Cases (Uncomment to test) ---
